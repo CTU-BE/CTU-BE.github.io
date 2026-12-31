@@ -1,0 +1,1227 @@
+{
+  "version": "1.0.0",
+  "type": "Map",
+  "name": "Untitled Map",
+  "timestamp": 1798713347483,
+  "data": {
+    "mazeType": -1,
+    "seed": 281050811,
+    "gridCells": 28,
+    "mapScale": 9,
+    "enableMaze": false,
+    "enablePortals": false,
+    "portalCount": 1,
+    "enableSpawnAreas": false,
+    "enableRocks": false,
+    "rockDensity": 32,
+    "rockTypes": [
+      "rock",
+      "stone",
+      "gravel"
+    ],
+    "rockPattern": "ffa",
+    "rockExclusionZone": false,
+    "rockExclusionSize": 10,
+    "rockSizeVariation": 30,
+    "erosionIntensity": 1,
+    "tileOverrides": {},
+    "name": "Untitled Map",
+    "spawnAreaTeamCount": 2,
+    "baseLayout": "goal-mouths",
+    "enableBaseProtectors": false,
+    "events": {
+      "v": 1,
+      "nextId": 400,
+      "match": {
+        "food": false,
+        "ambientBosses": false,
+        "ambientCrashers": false,
+        "ambientSentries": false,
+        "ambientSentinels": false
+      },
+      "types": [
+        {
+          "id": 11,
+          "name": "Ball",
+          "forms": [
+            {
+              "id": 12,
+              "name": "Ball",
+              "tank": "other:data-data/Others/Game Objects/ball.json",
+              "size": 60
+            }
+          ],
+          "side": {
+            "team": "neutral",
+            "camp": "shape"
+          },
+          "brain": "none",
+          "stands": true,
+          "canDie": true,
+          "seenByBots": true,
+          "onLeaderboard": false,
+          "onMinimap": true,
+          "minimapAll": true,
+          "countsAsKill": false,
+          "worth": "none",
+          "showName": false,
+          "contact": "shape",
+          "pushable": true,
+          "crashersIgnore": true,
+          "canBeHealed": false,
+          "shape": {
+            "health": 15000000,
+            "bodyDamage": 190,
+            "roundHit": 0.035,
+            "shield": 0,
+            "shieldRegen": 0,
+            "xp": 0,
+            "weight": 1.5,
+            "push": 1,
+            "keep": 23,
+            "rolls": true,
+            "noInsidePush": true
+          },
+          "touch": [
+            {
+              "id": 13,
+              "what": "walls",
+              "then": "bounce",
+              "strength": 0.1
+            }
+          ]
+        }
+      ],
+      "placed": [
+        {
+          "id": 14,
+          "name": "Ball",
+          "type": {
+            "id": 11,
+            "n": "Ball"
+          },
+          "cx": 14,
+          "cy": 10
+        }
+      ],
+      "vars": [
+        {
+          "id": 21,
+          "name": "Blue Goals",
+          "kind": "number",
+          "start": 0,
+          "scope": "match"
+        },
+        {
+          "id": 22,
+          "name": "Green Goals",
+          "kind": "number",
+          "start": 0,
+          "scope": "match"
+        }
+      ],
+      "rules": [
+        {
+          "id": 100,
+          "name": "Soccer: the leaderboard shows the goals",
+          "when": [
+            {
+              "id": 101,
+              "k": "match.started",
+              "a": {}
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 102,
+              "k": "lb.teams",
+              "a": {
+                "on": true,
+                "title": "GOALS TO WIN",
+                "goal": 10,
+                "unit": "Goals",
+                "unitOne": "Goal",
+                "s1": {
+                  "id": 21,
+                  "n": "Blue Goals"
+                },
+                "s2": {
+                  "id": 22,
+                  "n": "Green Goals"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "Soccer: Green scores",
+          "when": [
+            {
+              "id": 111,
+              "k": "area.entered",
+              "a": {
+                "area": {
+                  "id": 31,
+                  "n": "Blue Base"
+                },
+                "who": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 112,
+              "k": "var.add",
+              "a": {
+                "var": {
+                  "id": 22,
+                  "n": "Green Goals"
+                },
+                "value": 1
+              }
+            },
+            {
+              "id": 113,
+              "k": "say",
+              "a": {
+                "to": "all",
+                "text": "Green team has scored!",
+                "life": 4
+              }
+            },
+            {
+              "id": 114,
+              "k": "kill",
+              "a": {
+                "who": {
+                  "w": "subject"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "name": "Soccer: Blue scores",
+          "when": [
+            {
+              "id": 121,
+              "k": "area.entered",
+              "a": {
+                "area": {
+                  "id": 32,
+                  "n": "Green Base"
+                },
+                "who": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 122,
+              "k": "var.add",
+              "a": {
+                "var": {
+                  "id": 21,
+                  "n": "Blue Goals"
+                },
+                "value": 1
+              }
+            },
+            {
+              "id": 123,
+              "k": "say",
+              "a": {
+                "to": "all",
+                "text": "Blue team has scored!",
+                "life": 4
+              }
+            },
+            {
+              "id": 124,
+              "k": "kill",
+              "a": {
+                "who": {
+                  "w": "subject"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "name": "Soccer: a new ball in the middle",
+          "when": [
+            {
+              "id": 131,
+              "k": "body.died",
+              "a": {
+                "who": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 132,
+              "k": "wait",
+              "a": {
+                "seconds": 3
+              }
+            },
+            {
+              "id": 133,
+              "k": "spawn",
+              "a": {
+                "what": [
+                  {
+                    "id": 134,
+                    "type": {
+                      "id": 11,
+                      "n": "Ball"
+                    },
+                    "weight": 1
+                  }
+                ],
+                "count": 1,
+                "at": {
+                  "w": "point",
+                  "cx": 14,
+                  "cy": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "name": "Soccer: Blue wins",
+          "when": [
+            {
+              "id": 141,
+              "k": "var.crossed",
+              "a": {
+                "var": {
+                  "id": 21,
+                  "n": "Blue Goals"
+                },
+                "op": "ge",
+                "value": 10
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 142,
+              "k": "match.end",
+              "a": {
+                "result": "win",
+                "team": "team1",
+                "then": "closeArena"
+              }
+            }
+          ]
+        },
+        {
+          "id": 150,
+          "name": "Soccer: Green wins",
+          "when": [
+            {
+              "id": 151,
+              "k": "var.crossed",
+              "a": {
+                "var": {
+                  "id": 22,
+                  "n": "Green Goals"
+                },
+                "op": "ge",
+                "value": 10
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 152,
+              "k": "match.end",
+              "a": {
+                "result": "win",
+                "team": "team2",
+                "then": "closeArena"
+              }
+            }
+          ]
+        },
+        {
+          "id": 160,
+          "name": "Soccer: a bot pushes the ball",
+          "when": [
+            {
+              "id": 161,
+              "k": "bot.sees",
+              "a": {
+                "what": "entity",
+                "thing": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                },
+                "again": 15
+              }
+            }
+          ],
+          "cond": [
+            {
+              "id": 162,
+              "k": "chance",
+              "a": {
+                "pct": 20
+              }
+            }
+          ],
+          "then": [
+            {
+              "id": 163,
+              "k": "bot.interest",
+              "a": {
+                "who": {
+                  "w": "subject"
+                },
+                "do": "push",
+                "thing": {
+                  "w": "other"
+                },
+                "toward": "base",
+                "giveUp": 10,
+                "giveUpTo": 30
+              }
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "name": "Soccer: bots talk about a goal of Green",
+          "when": [
+            {
+              "id": 171,
+              "k": "area.entered",
+              "a": {
+                "area": {
+                  "id": 31,
+                  "n": "Blue Base"
+                },
+                "who": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 172,
+              "k": "bots.say",
+              "a": {
+                "who": {
+                  "w": "team",
+                  "team": "team2"
+                },
+                "what": "goal.us",
+                "most": 2,
+                "chance": 75,
+                "from": 0.3,
+                "to": 1.8
+              }
+            },
+            {
+              "id": 173,
+              "k": "bots.say",
+              "a": {
+                "who": {
+                  "w": "team",
+                  "team": "team1"
+                },
+                "what": "goal.them",
+                "most": 1,
+                "chance": 70,
+                "from": 0.8,
+                "to": 2.5
+              }
+            }
+          ],
+          "outlives": true
+        },
+        {
+          "id": 180,
+          "name": "Soccer: bots talk about a goal of Blue",
+          "when": [
+            {
+              "id": 181,
+              "k": "area.entered",
+              "a": {
+                "area": {
+                  "id": 32,
+                  "n": "Green Base"
+                },
+                "who": {
+                  "types": [
+                    {
+                      "id": 11,
+                      "n": "Ball"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "cond": [],
+          "then": [
+            {
+              "id": 182,
+              "k": "bots.say",
+              "a": {
+                "who": {
+                  "w": "team",
+                  "team": "team1"
+                },
+                "what": "goal.us",
+                "most": 2,
+                "chance": 75,
+                "from": 0.3,
+                "to": 1.8
+              }
+            },
+            {
+              "id": 183,
+              "k": "bots.say",
+              "a": {
+                "who": {
+                  "w": "team",
+                  "team": "team2"
+                },
+                "what": "goal.them",
+                "most": 1,
+                "chance": 70,
+                "from": 0.8,
+                "to": 2.5
+              }
+            }
+          ],
+          "outlives": true
+        }
+      ]
+    },
+    "mapAreas": {
+      "nextId": 3,
+      "zones": [
+        {
+          "id": 1,
+          "uid": 31,
+          "name": "Blue Base",
+          "gx": 2,
+          "gy": 8,
+          "cw": 2,
+          "ch": 4,
+          "team": 0,
+          "kind": "cosmetic",
+          "opacity": 0,
+          "behaviors": [
+            {
+              "id": 33,
+              "k": "teamBase",
+              "a": {
+                "team": "team1",
+                "guards": false,
+                "guardCount": 1,
+                "guardArrange": "spread",
+                "guardTank": "Base Protector",
+                "guardsFor": "[false,1,\"spread\",\"Base Protector\",1,1225,[[-3240,-540,-2700,540]],28,20,270,\"\"]|8:1jb4cnx|t0"
+              }
+            }
+          ],
+          "modeBase": true,
+          "modeName": "Blue Base"
+        },
+        {
+          "id": 2,
+          "uid": 32,
+          "name": "Green Base",
+          "gx": 24,
+          "gy": 8,
+          "cw": 2,
+          "ch": 4,
+          "team": 1,
+          "kind": "cosmetic",
+          "opacity": 0,
+          "behaviors": [
+            {
+              "id": 34,
+              "k": "teamBase",
+              "a": {
+                "team": "team2",
+                "guards": false,
+                "guardCount": 1,
+                "guardArrange": "spread",
+                "guardTank": "Base Protector",
+                "guardsFor": "[false,1,\"spread\",\"Base Protector\",1,1225,[[2700,-540,3240,540]],28,20,270,\"\"]|8:1cm8vml|t1"
+              }
+            }
+          ],
+          "modeBase": true,
+          "modeName": "Green Base"
+        }
+      ]
+    },
+    "enableBossSpawns": true,
+    "bossGroups": [
+      {
+        "name": "Elites",
+        "tanks": [
+          "Elite Battleship",
+          "Elite Destroyer",
+          "Elite Gunner",
+          "Elite Skimmer",
+          "Elite Spawner",
+          "Elite Spinner",
+          "Elite Sprayer",
+          "Elite Trap Guard",
+          "Sprayer Legion",
+          "Elite Sprayer (Old)"
+        ],
+        "weight": 10,
+        "stats": {
+          "maxHealth": 90,
+          "bodyDamage": 90,
+          "bulletHealth": 90,
+          "bulletPenetration": 90,
+          "bulletDamage": 90,
+          "shieldRegen": 90,
+          "shieldCapacity": 90
+        }
+      },
+      {
+        "name": "Mysticals",
+        "tanks": [
+          "Summoner",
+          "Witch",
+          "Sorcerer",
+          "Shaman",
+          "Enchantress",
+          "Exorcistor",
+          "Thaumaturge"
+        ],
+        "weight": 5,
+        "stats": {
+          "maxHealth": 90,
+          "bodyDamage": 90,
+          "bulletHealth": 90,
+          "bulletPenetration": 90,
+          "bulletDamage": 90,
+          "shieldRegen": 90,
+          "shieldCapacity": 90
+        }
+      },
+      {
+        "name": "Deltas",
+        "tanks": [
+          "Delta Battleship",
+          "Delta Destroyer",
+          "Delta Gunner",
+          "Delta Sprayer",
+          "Delta Skimmer",
+          "Delta Spawner"
+        ],
+        "weight": 5,
+        "stats": {
+          "maxHealth": 90,
+          "bodyDamage": 90,
+          "bulletHealth": 90,
+          "bulletPenetration": 90,
+          "bulletDamage": 90,
+          "shieldRegen": 90,
+          "shieldCapacity": 90
+        }
+      },
+      {
+        "name": "Rogues",
+        "tanks": [
+          "Rogue Palisade",
+          "Rogue Armada",
+          "Rogue Alcazar"
+        ],
+        "weight": 3,
+        "stats": {
+          "maxHealth": 90,
+          "bodyDamage": 90,
+          "bulletHealth": 90,
+          "bulletPenetration": 90,
+          "bulletDamage": 90,
+          "shieldRegen": 90,
+          "shieldCapacity": 90
+        }
+      },
+      {
+        "name": "Nesters",
+        "tanks": [
+          "Nest Keeper",
+          "Nest Champion",
+          "Nest Curator",
+          "Nest Deacon",
+          "Nest Guardian",
+          "Nest Warden"
+        ],
+        "weight": 2,
+        "stats": {
+          "maxHealth": 90,
+          "bodyDamage": 90,
+          "bulletHealth": 90,
+          "bulletPenetration": 90,
+          "bulletDamage": 90,
+          "shieldRegen": 90,
+          "shieldCapacity": 90
+        }
+      }
+    ],
+    "gridCellsY": 20,
+    "customMap": {
+      "nextId": 66,
+      "walls": [
+        {
+          "id": 3,
+          "gx": 1,
+          "gy": 8,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 4,
+          "gx": 1,
+          "gy": 9,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 5,
+          "gx": 1,
+          "gy": 10,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 6,
+          "gx": 1,
+          "gy": 11,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 7,
+          "gx": 4,
+          "gy": 1,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 8,
+          "gx": 6,
+          "gy": 18,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 9,
+          "gx": 13,
+          "gy": 18,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 10,
+          "gx": 19,
+          "gy": 1,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 11,
+          "gx": 21,
+          "gy": 1,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 12,
+          "gx": 22,
+          "gy": 18,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 13,
+          "gx": 26,
+          "gy": 8,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 14,
+          "gx": 26,
+          "gy": 9,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 15,
+          "gx": 26,
+          "gy": 10,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 16,
+          "gx": 26,
+          "gy": 11,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 17,
+          "gx": 1,
+          "gy": 5,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 18,
+          "gx": 4,
+          "gy": 5,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 19,
+          "gx": 4,
+          "gy": 6,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 20,
+          "gx": 4,
+          "gy": 7,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 21,
+          "gx": 1,
+          "gy": 12,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 22,
+          "gx": 4,
+          "gy": 12,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 23,
+          "gx": 4,
+          "gy": 13,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 24,
+          "gx": 4,
+          "gy": 14,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 25,
+          "gx": 6,
+          "gy": 1,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 26,
+          "gx": 9,
+          "gy": 1,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 27,
+          "gx": 9,
+          "gy": 16,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 28,
+          "gx": 12,
+          "gy": 1,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 29,
+          "gx": 15,
+          "gy": 1,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 30,
+          "gx": 16,
+          "gy": 16,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 31,
+          "gx": 23,
+          "gy": 3,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 32,
+          "gx": 23,
+          "gy": 2,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 33,
+          "gx": 24,
+          "gy": 2,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 34,
+          "gx": 26,
+          "gy": 5,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 35,
+          "gx": 23,
+          "gy": 12,
+          "cw": 3,
+          "ch": 3
+        },
+        {
+          "id": 36,
+          "gx": 26,
+          "gy": 12,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 37,
+          "gx": 26,
+          "gy": 13,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 38,
+          "gx": 26,
+          "gy": 14,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 39,
+          "gx": 2,
+          "gy": 3,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 40,
+          "gx": 3,
+          "gy": 2,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 41,
+          "gx": 4,
+          "gy": 4,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 42,
+          "gx": 2,
+          "gy": 15,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 43,
+          "gx": 4,
+          "gy": 15,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 44,
+          "gx": 4,
+          "gy": 2,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 45,
+          "gx": 4,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 46,
+          "gx": 6,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 47,
+          "gx": 8,
+          "gy": 16,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 48,
+          "gx": 8,
+          "gy": 17,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 49,
+          "gx": 12,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 50,
+          "gx": 14,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 51,
+          "gx": 18,
+          "gy": 2,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 52,
+          "gx": 19,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 53,
+          "gx": 19,
+          "gy": 18,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 54,
+          "gx": 20,
+          "gy": 18,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 55,
+          "gx": 20,
+          "gy": 2,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 56,
+          "gx": 22,
+          "gy": 2,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 57,
+          "gx": 22,
+          "gy": 3,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 58,
+          "gx": 21,
+          "gy": 16,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 59,
+          "gx": 23,
+          "gy": 6,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 60,
+          "gx": 23,
+          "gy": 15,
+          "cw": 2,
+          "ch": 2
+        },
+        {
+          "id": 61,
+          "gx": 23,
+          "gy": 17,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 62,
+          "gx": 24,
+          "gy": 17,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 63,
+          "gx": 25,
+          "gy": 15,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 64,
+          "gx": 25,
+          "gy": 16,
+          "cw": 1,
+          "ch": 1
+        },
+        {
+          "id": 65,
+          "gx": 25,
+          "gy": 6,
+          "cw": 2,
+          "ch": 2
+        }
+      ],
+      "rocks": [],
+      "zones": [
+        {
+          "id": 1,
+          "uid": 31,
+          "name": "Blue Base",
+          "gx": 2,
+          "gy": 8,
+          "cw": 2,
+          "ch": 4,
+          "team": 0,
+          "kind": "cosmetic",
+          "opacity": 0,
+          "behaviors": [
+            {
+              "id": 33,
+              "k": "teamBase",
+              "a": {
+                "team": "team1",
+                "guards": false,
+                "guardCount": 1,
+                "guardArrange": "spread",
+                "guardTank": "Base Protector",
+                "guardsFor": "[false,1,\"spread\",\"Base Protector\",1,1225,[[-3240,-540,-2700,540]],28,20,270,\"\"]|8:1jb4cnx|t0"
+              }
+            }
+          ],
+          "modeBase": true,
+          "modeName": "Blue Base"
+        },
+        {
+          "id": 2,
+          "uid": 32,
+          "name": "Green Base",
+          "gx": 24,
+          "gy": 8,
+          "cw": 2,
+          "ch": 4,
+          "team": 1,
+          "kind": "cosmetic",
+          "opacity": 0,
+          "behaviors": [
+            {
+              "id": 34,
+              "k": "teamBase",
+              "a": {
+                "team": "team2",
+                "guards": false,
+                "guardCount": 1,
+                "guardArrange": "spread",
+                "guardTank": "Base Protector",
+                "guardsFor": "[false,1,\"spread\",\"Base Protector\",1,1225,[[2700,-540,3240,540]],28,20,270,\"\"]|8:1cm8vml|t1"
+              }
+            }
+          ],
+          "modeBase": true,
+          "modeName": "Green Base"
+        }
+      ],
+      "portals": []
+    }
+  }
+}
